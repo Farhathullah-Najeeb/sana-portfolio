@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sana N — Content Creator & Social Media Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF8F4;
+    --ink: #160F2B;
+    --ink-soft: #3D3455;
+    --muted: #9590A8;
+    --coral: #FF3D6B;
+    --violet: #7B61FF;
+    --violet-light: #EDE9FF;
+    --coral-light: #FFF0F3;
+    --gold: #F5A623;
+    --white: #FFFFFF;
+    --border: rgba(22,15,43,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(250,248,244,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px;
+    letter-spacing: -0.5px; color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--coral); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase; text-decoration: none;
+    color: var(--ink-soft);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--coral); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(123,97,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,61,107,0.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--violet-light); color: var(--violet);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 8px 18px; border-radius: 100px;
+    margin-bottom: 32px; border: 1px solid rgba(123,97,255,0.2);
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--violet);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(64px, 10vw, 120px);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -3px;
+    margin-bottom: 28px;
+  }
+  .hero h1 .name-sana { color: var(--ink); }
+  .hero h1 .name-n {
+    -webkit-text-stroke: 3px var(--coral);
+    color: transparent;
+  }
+
+  .hero-tagline {
+    font-size: 18px; font-weight: 300; color: var(--ink-soft);
+    max-width: 520px; line-height: 1.7;
+    margin-bottom: 48px;
+  }
+  .hero-tagline strong { font-weight: 600; color: var(--ink); }
+
+  .hero-pills {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    justify-content: center; margin-bottom: 56px;
+  }
+  .pill {
+    background: var(--white); border: 1px solid var(--border);
+    padding: 10px 22px; border-radius: 100px;
+    font-size: 13px; font-weight: 500; color: var(--ink-soft);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+
+  .hero-cta { display: flex; gap: 16px; justify-content: center; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--coral); color: #fff;
+    padding: 16px 36px; border-radius: 100px;
+    font-size: 15px; font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(255,61,107,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,61,107,0.4); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--ink);
+    padding: 16px 36px; border-radius: 100px;
+    font-size: 15px; font-weight: 500;
+    text-decoration: none; border: 1px solid var(--border);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--ink); background: rgba(22,15,43,0.04); }
+
+  /* SCROLL INDICATOR */
+  .scroll-hint {
+    position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--muted); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px; height: 56px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+    animation: scrollDown 2s infinite;
+  }
+  @keyframes scrollDown {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--coral);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 24px; height: 1px; background: var(--coral);
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700; line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 64px;
+    color: var(--ink);
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: center;
+  }
+  .about-text p {
+    font-size: 17px; line-height: 1.8; color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  .stat-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 20px; padding: 32px 28px;
+    position: relative; overflow: hidden;
+  }
+  .stat-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--coral), var(--violet));
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 42px; font-weight: 800;
+    line-height: 1; color: var(--ink); margin-bottom: 6px;
+  }
+  .stat-num span { color: var(--coral); }
+  .stat-label { font-size: 13px; color: var(--muted); font-weight: 400; line-height: 1.4; }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 4px; }
+  .exp-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 20px; padding: 40px 48px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .exp-card:hover { border-color: rgba(123,97,255,0.3); box-shadow: 0 8px 40px rgba(123,97,255,0.08); }
+  .exp-card + .exp-card { margin-top: 20px; }
+  .exp-header {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 24px;
+    margin-bottom: 24px; flex-wrap: wrap;
+  }
+  .exp-role {
+    font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700;
+    color: var(--ink); margin-bottom: 4px;
+  }
+  .exp-company {
+    font-size: 15px; font-weight: 500; color: var(--violet);
+  }
+  .exp-date {
+    background: var(--violet-light); color: var(--violet);
+    padding: 8px 18px; border-radius: 100px;
+    font-size: 12px; font-weight: 600; white-space: nowrap;
+    border: 1px solid rgba(123,97,255,0.15);
+  }
+  .exp-bullets {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px;
+    list-style: none;
+  }
+  .exp-bullets li {
+    font-size: 14px; color: var(--ink-soft); line-height: 1.6;
+    padding-left: 18px; position: relative;
+  }
+  .exp-bullets li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--coral); font-weight: 600;
+  }
+
+  /* BRANDS */
+  .brands-section { background: var(--ink); border-radius: 32px; padding: 64px; margin: 0 48px; max-width: none; }
+  .brands-section .section-label { color: var(--coral); }
+  .brands-section .section-title { color: var(--white); margin-bottom: 48px; }
+
+  .brands-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+  }
+  .brand-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 28px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    text-decoration: none; color: inherit;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    gap: 16px;
+  }
+  .brand-card:hover {
+    background: rgba(255,255,255,0.09); border-color: rgba(255,61,107,0.4);
+    transform: translateY(-2px);
+  }
+  .brand-info { flex: 1; }
+  .brand-name {
+    font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700;
+    color: #fff; margin-bottom: 4px;
+  }
+  .brand-handle { font-size: 13px; color: rgba(255,255,255,0.45); }
+  .brand-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: linear-gradient(135deg, #E1306C, #833AB4, #F77737);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand-icon svg { width: 22px; height: 22px; fill: white; }
+
+  /* PORTFOLIO REELS */
+  .reels-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .reel-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    text-decoration: none; color: inherit;
+    transition: transform 0.25s, box-shadow 0.25s;
+    aspect-ratio: 9/16; position: relative;
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .reel-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.12); }
+  .reel-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, var(--c1), var(--c2));
+  }
+  .reel-play {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-65%);
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(255,255,255,0.18); backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255,255,255,0.35);
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .reel-card:hover .reel-play { background: rgba(255,255,255,0.28); transform: translate(-50%,-65%) scale(1.1); }
+  .reel-play-icon { width: 18px; height: 18px; fill: white; margin-left: 3px; }
+  .reel-info {
+    position: relative; z-index: 1;
+    padding: 16px;
+    background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%);
+  }
+  .reel-num { font-size: 10px; color: rgba(255,255,255,0.6); font-weight: 500; margin-bottom: 3px; }
+  .reel-label {
+    font-size: 12px; font-weight: 600; color: #fff; line-height: 1.3;
+  }
+  .reel-insta {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10px; color: rgba(255,255,255,0.7);
+    margin-top: 6px;
+  }
+
+  /* SKILLS */
+  .skills-wrap {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+    align-items: start;
+  }
+  .skills-col-title {
+    font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700;
+    letter-spacing: -0.3px; color: var(--ink);
+    margin-bottom: 20px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill-tag {
+    background: var(--white); border: 1px solid var(--border);
+    padding: 10px 20px; border-radius: 100px;
+    font-size: 13px; font-weight: 500; color: var(--ink-soft);
+    transition: all 0.2s;
+  }
+  .skill-tag:hover {
+    background: var(--coral-light); border-color: rgba(255,61,107,0.3);
+    color: var(--coral);
+  }
+  .skill-tag.featured {
+    background: var(--coral); color: #fff; border-color: var(--coral);
+  }
+
+  /* EDUCATION */
+  .edu-list { display: flex; flex-direction: column; gap: 16px; }
+  .edu-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px 32px;
+    display: flex; align-items: center; gap: 24px;
+  }
+  .edu-year-badge {
+    background: var(--violet-light); color: var(--violet);
+    padding: 10px 16px; border-radius: 12px;
+    font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+    text-align: center; min-width: 90px; flex-shrink: 0;
+    border: 1px solid rgba(123,97,255,0.15);
+  }
+  .edu-info {}
+  .edu-degree { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .edu-school { font-size: 14px; color: var(--muted); }
+
+  /* LANGUAGES */
+  .lang-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .lang-pill {
+    background: var(--ink); color: #fff;
+    padding: 14px 32px; border-radius: 100px;
+    font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  /* CONTACT */
+  .contact-bar {
+    background: linear-gradient(135deg, var(--coral), var(--violet));
+    border-radius: 32px; padding: 64px;
+    margin: 0 48px 100px; text-align: center;
+  }
+  .contact-bar h2 {
+    font-family: 'Syne', sans-serif; font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800; color: #fff; margin-bottom: 12px; letter-spacing: -1px;
+  }
+  .contact-bar p { font-size: 17px; color: rgba(255,255,255,0.75); margin-bottom: 36px; }
+  .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15); color: #fff;
+    padding: 14px 28px; border-radius: 100px;
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: background 0.2s, transform 0.2s;
+    backdrop-filter: blur(8px);
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 28px 48px 40px;
+    font-size: 13px; color: var(--muted); border-top: 1px solid var(--border);
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    max-width: 1100px; margin: 0 auto;
+    border: none; border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 72px 24px; }
+    .hero { padding: 100px 24px 72px; }
+    .about-grid, .skills-wrap { grid-template-columns: 1fr; gap: 40px; }
+    .exp-bullets { grid-template-columns: 1fr; }
+    .brands-section, .contact-bar { margin: 0 24px; padding: 40px 28px; }
+    .brands-grid { grid-template-columns: 1fr; }
+    .reels-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Sana<span>.</span>N</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Available for opportunities</div>
+  <h1>
+    <span class="name-sana">SANA </span><span class="name-n">N</span>
+  </h1>
+  <p class="hero-tagline">
+    <strong>Content Creator</strong> who turns ideas into reels — 1.5+ years crafting digital stories across social media, SEO, and CRM for brands that want to grow.
+  </p>
+  <div class="hero-pills">
+    <div class="pill">📱 Social Media Marketing</div>
+    <div class="pill">🎬 Video & Reel Creation</div>
+    <div class="pill">🔍 SEO & Blog Writing</div>
+    <div class="pill">🎯 CRM Management</div>
+    <div class="pill">📈 Sales & Lead Conversion</div>
+  </div>
+  <div class="hero-cta">
+    <a href="mailto:sanannoushad13@gmail.com" class="btn-primary">Get in touch →</a>
+    <a href="#portfolio" class="btn-secondary">View my work</a>
+  </div>
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About me</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm a results-driven content creator and social media marketing professional based in Palakkad, Kerala. I specialise in building brands online — from scripting and filming reels to publishing, tracking performance, and converting leads through CRM tools.
+      </p>
+      <p>
+        My work spans travel, education abroad, fintech, and tech — giving me the ability to adapt my creative voice across very different audiences while staying authentic and engaging.
+      </p>
+      <p>
+        I believe great content isn't just pretty — it should drive real results. That's the balance I bring to every platform I manage.
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">1.5<span>+</span></div>
+        <div class="stat-label">Years of professional experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4<span>+</span></div>
+        <div class="stat-label">Brand platforms managed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">8<span>+</span></div>
+        <div class="stat-label">Portfolio reels & posts</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Languages spoken</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Work experience</div>
+  <div class="section-title">Where I've built things</div>
+  <div class="exp-list">
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Content Creator — SMM, SEO & CRM</div>
+          <div class="exp-company">Pips Technologies</div>
+        </div>
+        <div class="exp-date">Nov 2025 — Present</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Plan, script, and produce social media content — reels, posts, and campaigns — aligned with brand identity</li>
+        <li>Support on-page and content SEO to improve organic visibility and search rankings</li>
+        <li>Write and publish SEO-optimized blog content to drive organic traffic and brand authority</li>
+        <li>Manage lead pipelines and customer interactions via CRM tools for sales-marketing alignment</li>
+        <li>Collaborate cross-functionally with product and marketing teams on content strategy</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Social Media Marketing & Sales</div>
+          <div class="exp-company">UES Abroad & Take a Travel</div>
+        </div>
+        <div class="exp-date">Jun 2024 — Nov 2025</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Achieved consistent sales growth through effective client engagement and conversion strategies</li>
+        <li>Produced creative digital content aligned with brand goals across multiple platforms</li>
+        <li>Presented and created professional video content to enhance brand visibility</li>
+        <li>Managed leads and customer interactions using CRM tools for improved sales tracking</li>
+        <li>Managed multiple Instagram platforms to boost engagement and brand presence</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- BRANDS -->
+<div class="brands-section" id="brands">
+  <div class="section-label">Brand platforms</div>
+  <div class="section-title">Brands I've grown</div>
+  <div class="brands-grid">
+
+    <a href="https://www.instagram.com/uesabroad_bangalore" target="_blank" class="brand-card">
+      <div class="brand-info">
+        <div class="brand-name">UES Abroad — Bangalore</div>
+        <div class="brand-handle">@uesabroad_bangalore</div>
+      </div>
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/uesabroad" target="_blank" class="brand-card">
+      <div class="brand-info">
+        <div class="brand-name">UES Abroad</div>
+        <div class="brand-handle">@uesabroad</div>
+      </div>
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/takeatravel.official" target="_blank" class="brand-card">
+      <div class="brand-info">
+        <div class="brand-name">Take a Travel Official</div>
+        <div class="brand-handle">@takeatravel.official</div>
+      </div>
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/goldvault_app" target="_blank" class="brand-card">
+      <div class="brand-info">
+        <div class="brand-name">GoldVault App</div>
+        <div class="brand-handle">@goldvault_app</div>
+      </div>
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-label">Content portfolio</div>
+  <div class="section-title">Work samples</div>
+  <div class="reels-grid">
+
+    <a href="https://www.instagram.com/reel/DZ43C7Gykzi/" target="_blank" class="reel-card" style="--c1:#FF3D6B;--c2:#FF8C42;">
+      <div class="reel-bg"></div>
+      <div class="reel-play">
+        <svg class="reel-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <div class="reel-info">
+        <div class="reel-num">Reel 01</div>
+        <div class="reel-label">View on Instagram</div>
+        <div class="reel-insta">↗ instagram.com</div>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/reel/DZr5CtsysnR/" target="_blank" class="reel-card" style="--c1:#7B61FF;--c2:#C471ED;">
+      <div class="reel-bg"></div>
+      <div class="reel-play">
+        <svg class="reel-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <div class="reel-info">
+        <div class="reel-num">Reel 02</div>
+        <div class="reel-label">View on Instagram</div>
+        <div class="reel-insta">↗ instagram.com</div>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/p/DZopCymjH2l/" target="_blank" class="reel-card" style="--c1:#0EA5E9;--c2:#38BDF8;">
+      <div class="reel-bg"></div>
+      <div class="reel-play">
+        <svg class="reel-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <div class="reel-info">
+        <div class="reel-num">Post 03</div>
+        <div class="reel-label">View on Instagram</div>
+        <div class="reel-insta">↗ instagram.com</div>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/reel/DYzRUwUKWTN/" target="_blank" class="reel-card" style="--c1:#10B981;--c2:#34D399;">
+      <div class="reel-bg"></div>
+      <div class="reel-play">
+        <svg class="reel-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <div class="reel-info">
+        <div class="reel-num">Reel 04</div>
+        <div class="reel-label">View on Instagram</div>
+        <div class="reel-insta">↗ instagram.com</div>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/reel/DYFEcl-KP-l/" target="_blank" class="reel-card" style="--c1:#F59E0B;--c2:#FBBF24;">
+      <div class="reel-bg"></div>
+      <div class="reel-play">
+        <svg class="reel-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <div class="reel-info">
+        <div class="reel-num">Reel 05</div>
+        <div class="reel-label">View on Instagram</div>
+        <div class="reel-insta">↗ instagram.com</div>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/reel/DX3P0QqqMpY/" target="_blank" class="reel-card" style="--c1:#EF4444;--c2:#F87171;">
+      <div class="reel-bg"></div>
+      <div class="reel-play">
+        <svg class="reel-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <div class="reel-info">
+        <div class="reel-num">Reel 06</div>
+        <div class="reel-label">View on Instagram</div>
+        <div class="reel-insta">↗ instagram.com</div>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/reel/DK1xHi4PlQm/" target="_blank" class="reel-card" style="--c1:#8B5CF6;--c2:#A78BFA;">
+      <div class="reel-bg"></div>
+      <div class="reel-play">
+        <svg class="reel-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <div class="reel-info">
+        <div class="reel-num">Reel 07</div>
+        <div class="reel-label">View on Instagram</div>
+        <div class="reel-insta">↗ instagram.com</div>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/reel/DNNw2QGvjvx/" target="_blank" class="reel-card" style="--c1:#EC4899;--c2:#F472B6;">
+      <div class="reel-bg"></div>
+      <div class="reel-play">
+        <svg class="reel-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <div class="reel-info">
+        <div class="reel-num">Reel 08</div>
+        <div class="reel-label">View on Instagram</div>
+        <div class="reel-insta">↗ instagram.com</div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Skills & tools</div>
+  <div class="section-title">What I bring</div>
+  <div class="skills-wrap">
+    <div>
+      <div class="skills-col-title">Core expertise</div>
+      <div class="skill-tags">
+        <span class="skill-tag featured">Content Creation</span>
+        <span class="skill-tag featured">Social Media Marketing</span>
+        <span class="skill-tag featured">Instagram Reels</span>
+        <span class="skill-tag">SEO</span>
+        <span class="skill-tag">Blog Writing</span>
+        <span class="skill-tag">CRM Management</span>
+        <span class="skill-tag">Video Presenting</span>
+        <span class="skill-tag">Video Production</span>
+      </div>
+    </div>
+    <div>
+      <div class="skills-col-title">Soft skills & capabilities</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Digital Campaign Planning</span>
+        <span class="skill-tag">Sales & Lead Conversion</span>
+        <span class="skill-tag">Brand Promotion</span>
+        <span class="skill-tag">Creative Storytelling</span>
+        <span class="skill-tag">Communication</span>
+        <span class="skill-tag">Negotiation</span>
+        <span class="skill-tag">Problem Solving</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Education</div>
+  <div class="section-title">Academic background</div>
+  <div class="edu-list">
+    <div class="edu-card">
+      <div class="edu-year-badge">2021 – 2024</div>
+      <div class="edu-info">
+        <div class="edu-degree">Bachelor of Commerce — Finance</div>
+        <div class="edu-school">Govt. Victoria College, Palakkad</div>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year-badge">2019 – 2021</div>
+      <div class="edu-info">
+        <div class="edu-degree">Higher Secondary Education — Commerce</div>
+        <div class="edu-school">GMMGHS School, Palakkad</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 48px;">
+    <div class="section-label">Languages</div>
+    <div class="lang-row" style="margin-top: 20px;">
+      <div class="lang-pill">English</div>
+      <div class="lang-pill">Malayalam</div>
+      <div class="lang-pill">Tamil</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-bar" id="contact">
+  <h2>Let's create something great</h2>
+  <p>Open to full-time roles, freelance projects, and brand collaborations.</p>
+  <div class="contact-links">
+    <a href="mailto:sanannoushad13@gmail.com" class="contact-link">✉ sanannoushad13@gmail.com</a>
+    <a href="tel:+916282066126" class="contact-link">📞 +91 6282066126</a>
+    <a href="https://www.instagram.com/goldvault_app" target="_blank" class="contact-link">📍 Palakkad, Kerala</a>
+  </div>
+</div>
+
+<footer>
+  Sana N — Content Creator · Social Media Marketing · SEO & CRM · Palakkad, Kerala, India
+</footer>
+
+</body>
+</html>
